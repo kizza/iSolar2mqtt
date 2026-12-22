@@ -58,7 +58,7 @@ const getPowerStationId = ({ token, user_id }) =>
   });
 
 const getWatts = ({ token, ps_id }) =>
-  post("/v1/powerStationService/getPsDetail", {
+  post("/v1/powerStationService/getPsDetailWithPsType", {
     appkey: APP_KEY,
     sys_code: SYS_CODE,
     token,
