@@ -88,6 +88,7 @@ const publishMqtt = (value) =>
 
 // ---- state (minimal, pragmatic) ----
 let session = null;
+let pollTimer = null;
 
 const getSession = async () => {
   if (session) return session;
@@ -112,7 +113,8 @@ const tick = async () => {
 mqttClient.on("connect", () => {
   console.log("MQTT connected");
   tick();
-  setInterval(tick, Number(POLL_INTERVAL) * 1000);
+  if (pollTimer) return; // one loop, however often the broker reconnects
+  pollTimer = setInterval(tick, Number(POLL_INTERVAL) * 1000);
 });
 
 mqttClient.on("error", (err) => {
